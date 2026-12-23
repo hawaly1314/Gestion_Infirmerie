@@ -1,0 +1,225 @@
+/* ===== Couleurs (à modifier ici pour changer toute l'application) ===== */
+:root {
+  --fond: #eaf0f5;
+  --carte: #ffffff;
+  --texte: #14232f;
+  --gris: #5b7280;
+  --bleu: #1c5b8a;
+  --orange: #f08a4b;
+  --vert: #1b8a5a;
+  --rouge: #c0392b;
+  --bordure: #d5e0e6;
+  --code-fond: #0f2230;
+  --code-texte: #7fe0c0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0c161d; --carte: #14232d; --texte: #e8f2f5; --gris: #9db4bd;
+    --bleu: #5aa9e6; --bordure: #28414f; --code-fond: #08121a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* ===== En-tête ===== */
+.entete-app {
+  background: #1c5b8a;
+  color: white;
+  padding: 14px 16px;
+  border-bottom: 4px solid var(--orange);
+}
+.entete-app h1 { margin: 0; font-size: 24px; }
+.entete-app p { margin: 4px 0 0; font-size: 12px; opacity: 0.85; }
+
+/* ===== Mise en page : deux colonnes ===== */
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 14px 40px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+}
+.colonne { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.large { grid-column: 1 / -1; }
+
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; }
+}
+
+/* ===== Cartes, champs, boutons ===== */
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 16px;
+}
+h2 { font-size: 16px; margin: 0 0 12px; color: var(--bleu); }
+label { display: block; font-size: 13px; color: var(--gris); margin-bottom: 4px; }
+.ligne { display: flex; gap: 10px; align-items: center; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 15px;
+  border: 1.5px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--fond);
+  color: var(--texte);
+}
+button {
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background: var(--bleu);
+  color: white;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; }
+button.petit {
+  padding: 5px 10px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--bleu);
+  border: 1.5px solid var(--bleu);
+}
+.aide { font-size: 12.5px; color: var(--gris); margin: 8px 0 0; }
+.cache { display: none; }
+
+/* ===== Messages ===== */
+.bienvenue {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #dff3e9;
+  color: var(--vert);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+.fermer { background: transparent; color: var(--vert); font-size: 20px; padding: 0 6px; }
+.alerte {
+  background: #fbe3df;
+  color: var(--rouge);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 0;
+}
+.message {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: #14232f;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 20px;
+  max-width: 90%;
+  text-align: center;
+}
+
+/* ===== Les quatre services ===== */
+.etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.etape {
+  border: 1.5px solid var(--bordure);
+  border-radius: 8px;
+  padding: 7px 3px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--gris);
+}
+.etape.actif { border-color: var(--bleu); color: var(--bleu); font-weight: bold; }
+.etape.ok { border-color: var(--vert); color: var(--vert); font-weight: bold; }
+.etape.ko { border-color: var(--rouge); color: var(--rouge); font-weight: bold; }
+
+/* ===== Liste d'attente et téléphone ===== */
+ol { margin: 0 0 10px; padding-left: 22px; }
+li { padding: 5px 0; }
+.telephone {
+  background: #0f2230;
+  border: 4px solid #2c4a5c;
+  border-radius: 20px;
+  padding: 10px;
+  min-height: 120px;
+}
+.notification {
+  background: #f4f9fa;
+  color: #14232f;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.notification strong { display: block; color: var(--bleu); font-size: 11.5px; }
+
+/* ===== Coulisses : diagramme ===== */
+.grille { display: grid; grid-template-columns: repeat(12, 1fr); }
+#entetes { margin: 12px 0 6px; gap: 0; }
+.entete {
+  border: 2px solid var(--bordure);
+  border-radius: 6px;
+  margin: 0 2px;
+  padding: 5px 1px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+}
+.fleches {
+  background-image: repeating-linear-gradient(to right,
+    transparent 0, transparent calc(8.333% - 1px),
+    var(--bordure) calc(8.333% - 1px), var(--bordure) 8.333%,
+    transparent 8.333%, transparent 16.666%);
+}
+.fleche {
+  position: relative;
+  height: 40px;
+  border-top: 3px solid var(--bleu);
+  margin-top: 22px;
+  cursor: pointer;
+}
+.fleche.reponse { border-top-style: dashed; }
+.fleche.erreur { border-top-color: var(--rouge); }
+.libelle {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 10.5px;
+  background: var(--carte);
+  padding: 0 3px;
+}
+/* pointe de la flèche */
+.fleche.vers-droite::after {
+  content: "";
+  position: absolute; right: -2px; top: -9px;
+  border: 7px solid transparent; border-left: 11px solid var(--bleu); border-right: 0;
+}
+.fleche.vers-gauche::before {
+  content: "";
+  position: absolute; left: -2px; top: -9px;
+  border: 7px solid transparent; border-right: 11px solid var(--bleu); border-left: 0;
+}
+.fleche.erreur.vers-droite::after { border-left-color: var(--rouge); }
+.fleche.erreur.vers-gauche::before { border-right-color: var(--rouge); }
+pre {
+  background: var(--code-fond);
+  color: var(--code-texte);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 12px;
+  min-height: 70px;
+}

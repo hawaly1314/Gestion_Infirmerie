@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="Identification"
+  targetNamespace="http://exemple.com/etudiant"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:tns="http://exemple.com/etudiant"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://exemple.com/etudiant">
+      <xsd:element name="rechercherEtudiantRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="numeroCarte" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="rechercherEtudiantResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="nom" type="xsd:string"/>
+            <xsd:element name="prenom" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="rechercherEtudiantRequest">
+    <part name="body" element="tns:rechercherEtudiantRequest"/>
+  </message>
+  <message name="rechercherEtudiantResponse">
+    <part name="body" element="tns:rechercherEtudiantResponse"/>
+  </message>
+
+  <portType name="IdentificationPortType">
+    <operation name="rechercherEtudiant">
+      <input message="tns:rechercherEtudiantRequest"/>
+      <output message="tns:rechercherEtudiantResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="IdentificationBinding" type="tns:IdentificationPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="rechercherEtudiant">
+      <soap:operation soapAction="http://exemple.com/etudiant/rechercherEtudiant"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="IdentificationService">
+    <port name="IdentificationPort" binding="tns:IdentificationBinding">
+      <soap:address location="http://localhost:8080/identification"/>
+    </port>
+  </service>
+</definitions>

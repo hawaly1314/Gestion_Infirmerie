@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sygost</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="entete-app">
+    <h1 id="nom-app">SYGOST</h1>
+  </header>
+
+  <main>
+    <div class="colonne">
+
+      <!-- Étape 1 : identification -->
+      <section class="carte" id="carte1">
+        <h2>1. Identifier l'étudiant</h2>
+        <label for="carte">Numéro de carte</label>
+        <div class="ligne">
+          <input type="text" id="carte" placeholder="Ex. CARTE-25B5334">
+          <button id="btn-rech">Rechercher</button>
+        </div>
+      </section>
+
+      <!-- Étape 2 : paiement (cachée au début) -->
+      <section class="carte cache" id="carte2">
+        <h2>2. Encaisser les frais</h2>
+        <div class="bienvenue" id="bienvenue">
+          <span id="texte-bienvenue"></span>
+          <button class="fermer" id="btn-fermer">×</button>
+        </div>
+        <p><strong id="nom-etudiant"></strong><br><span id="num-carte" class="aide"></span></p>
+        <label for="montant">Montant à débiter (F)</label>
+        <div class="ligne">
+          <input type="text" id="montant" value="50">
+          <button id="btn-payer">Encaisser</button>
+        </div>
+      </section>
+
+      <p class="alerte cache" id="alerte"></p>
+
+      <!-- Les quatre services appelés -->
+      <section class="carte">
+        <h2>Services appelés</h2>
+        <div class="etapes">
+          <span class="etape" id="st-ident">Identification</span>
+          <span class="etape" id="st-paie">Paiement</span>
+          <span class="etape" id="st-liste">Liste d'attente</span>
+          <span class="etape" id="st-notif">Notification</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="colonne">
+      <section class="carte">
+        <h2>Liste d'attente</h2>
+        <ol id="liste"></ol>
+        <p class="aide" id="vide">Personne pour l'instant.</p>
+        <button class="petit" id="btn-suivant">Appeler le suivant</button>
+      </section>
+
+      <section class="carte">
+        <h2>Téléphone de l'étudiant</h2>
+        <div class="telephone" id="telephone">
+          <p class="aide" id="aucun-message">Aucun message.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Coulisses : les messages XML -->
+    <section class="carte large">
+      <div class="ligne">
+        <p class="aide">Les coulisses : les messages XML échangés entre les services.</p>
+        <button class="petit" id="btn-coulisses">Afficher</button>
+      </div>
+      <div class="cache" id="coulisses">
+        <div class="grille" id="entetes"></div>
+        <div class="grille fleches" id="fleches"></div>
+        <p class="aide" id="titre-xml">Touche une flèche pour voir son message.</p>
+        <pre id="xml"></pre>
+      </div>
+    </section>
+
+    <p class="aide large">Simulation d'un cas fictif : noms, cartes et soldes inventés. Ce n'est pas la plateforme réelle.</p>
+  </main>
+
+  <p class="message cache" id="message"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

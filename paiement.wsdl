@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="Paiement"
+  targetNamespace="http://exemple.com/paiement"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:tns="http://exemple.com/paiement"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://exemple.com/paiement">
+      <xsd:element name="debiterRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="numeroCarte" type="xsd:string"/>
+            <xsd:element name="montant" type="xsd:int"/>
+            <xsd:element name="motif" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="debiterResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="statut" type="xsd:string"/>
+            <xsd:element name="soldeRestant" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="motif" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="debiterRequest">
+    <part name="body" element="tns:debiterRequest"/>
+  </message>
+  <message name="debiterResponse">
+    <part name="body" element="tns:debiterResponse"/>
+  </message>
+
+  <portType name="PaiementPortType">
+    <operation name="debiter">
+      <input message="tns:debiterRequest"/>
+      <output message="tns:debiterResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="PaiementBinding" type="tns:PaiementPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="debiter">
+      <soap:operation soapAction="http://exemple.com/paiement/debiter"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="PaiementService">
+    <port name="PaiementPort" binding="tns:PaiementBinding">
+      <soap:address location="http://localhost:8080/paiement"/>
+    </port>
+  </service>
+</definitions>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="Notification"
+  targetNamespace="http://exemple.com/notification"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:tns="http://exemple.com/notification"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://exemple.com/notification">
+      <xsd:element name="envoyerMessageRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="numeroCarte" type="xsd:string"/>
+            <xsd:element name="texte" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="envoyerMessageResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="statut" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="envoyerMessageRequest">
+    <part name="body" element="tns:envoyerMessageRequest"/>
+  </message>
+  <message name="envoyerMessageResponse">
+    <part name="body" element="tns:envoyerMessageResponse"/>
+  </message>
+
+  <portType name="NotificationPortType">
+    <operation name="envoyerMessage">
+      <input message="tns:envoyerMessageRequest"/>
+      <output message="tns:envoyerMessageResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="NotificationBinding" type="tns:NotificationPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="envoyerMessage">
+      <soap:operation soapAction="http://exemple.com/notification/envoyerMessage"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="NotificationService">
+    <port name="NotificationPort" binding="tns:NotificationBinding">
+      <soap:address location="http://localhost:8080/notification"/>
+    </port>
+  </service>
+</definitions>

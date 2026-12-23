@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="FileAttente"
+  targetNamespace="http://exemple.com/file"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:tns="http://exemple.com/file"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://exemple.com/file">
+      <xsd:element name="ajouterPatientRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="numeroCarte" type="xsd:string"/>
+            <xsd:element name="nom" type="xsd:string"/>
+            <xsd:element name="prenom" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ajouterPatientResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="rang" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="ajouterPatientRequest">
+    <part name="body" element="tns:ajouterPatientRequest"/>
+  </message>
+  <message name="ajouterPatientResponse">
+    <part name="body" element="tns:ajouterPatientResponse"/>
+  </message>
+
+  <portType name="FileAttentePortType">
+    <operation name="ajouterPatient">
+      <input message="tns:ajouterPatientRequest"/>
+      <output message="tns:ajouterPatientResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="FileAttenteBinding" type="tns:FileAttentePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="ajouterPatient">
+      <soap:operation soapAction="http://exemple.com/file/ajouterPatient"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="FileAttenteService">
+    <port name="FileAttentePort" binding="tns:FileAttenteBinding">
+      <soap:address location="http://localhost:8080/fil-attente"/>
+    </port>
+  </service>
+</definitions>
